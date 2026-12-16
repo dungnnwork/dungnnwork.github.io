@@ -429,9 +429,12 @@
     const message = fields.get("message").trim();
     submitButton.disabled = true;
     contactStatus.textContent = "Đang gửi tin nhắn...";
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 25000);
     try {
       const response = await fetch(`https://formsubmit.co/ajax/${contactEmail}`, {
         method: "POST",
+        signal: controller.signal,
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           name, email, message,
@@ -443,12 +446,21 @@
         }),
       });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok || String(result.success) !== "true") throw new Error(result.message || "send failed");
+      if (!response.ok || String(result.success) !== "true") {
+        const reason = result.message || `Lỗi máy chủ (${response.status}).`;
+        contactStatus.textContent = /activat/i.test(reason)
+          ? "Form chưa được kích hoạt. Chủ trang cần bấm link kích hoạt trong email FormSubmit."
+          : `Chưa gửi được: ${reason}`;
+        return;
+      }
       contactForm.reset();
       contactStatus.textContent = "Đã gửi tin nhắn. Cảm ơn bạn, mình sẽ phản hồi sớm.";
-    } catch {
-      contactStatus.textContent = `Chưa gửi được. Bạn thử lại sau hoặc email trực tiếp tới ${contactEmail}.`;
+    } catch (error) {
+      contactStatus.textContent = error.name === "AbortError"
+        ? `Máy chủ phản hồi quá lâu. Bạn thử lại sau hoặc email trực tiếp tới ${contactEmail}.`
+        : `Chưa gửi được (lỗi mạng). Bạn thử lại sau hoặc email trực tiếp tới ${contactEmail}.`;
     } finally {
+      clearTimeout(timer);
       submitButton.disabled = false;
     }
   });
