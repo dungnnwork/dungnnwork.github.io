@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768" font-family="Be Vietnam Pro, Segoe UI, sans-serif">
+  <defs>
+    <radialGradient id="bg" cx="30%" cy="25%" r="95%">
+      <stop offset="0" stop-color="#4a3d3a"/><stop offset=".5" stop-color="#211f33"/><stop offset="1" stop-color="#121120"/>
+    </radialGradient>
+  </defs>
+  <rect width="768" height="768" fill="url(#bg)"/>
+  <g transform="translate(234 84)">
+    <rect width="300" height="600" rx="42" fill="#0d0c18" stroke="#c6a06a" stroke-width="4"/>
+    <rect x="14" y="16" width="272" height="568" rx="30" fill="#1b1a2c"/>
+    <rect x="115" y="28" width="70" height="12" rx="6" fill="#0d0c18"/>
+    <text x="150" y="104" fill="#eae5da" font-size="22" font-weight="600" text-anchor="middle">Nhận đồ</text>
+    <text x="150" y="132" fill="#b8b4c0" font-size="14" text-anchor="middle">Quét mã tại tủ để mở</text>
+    <g transform="translate(60 168)">
+      <rect width="180" height="180" rx="14" fill="#eae5da"/>
+      <g fill="#151422">
+        <rect x="16" y="16" width="44" height="44"/><rect x="120" y="16" width="44" height="44"/><rect x="16" y="120" width="44" height="44"/>
+        <rect x="74" y="20" width="12" height="12"/><rect x="94" y="36" width="12" height="12"/><rect x="74" y="56" width="20" height="12"/>
+        <rect x="74" y="80" width="12" height="20"/><rect x="96" y="80" width="24" height="12"/><rect x="132" y="80" width="12" height="12"/>
+        <rect x="150" y="96" width="14" height="14"/><rect x="20" y="80" width="12" height="12"/><rect x="40" y="94" width="14" height="12"/>
+        <rect x="74" y="112" width="14" height="14"/><rect x="100" y="120" width="12" height="24"/><rect x="124" y="124" width="20" height="12"/>
+        <rect x="74" y="146" width="20" height="16"/><rect x="128" y="146" width="36" height="16"/>
+      </g>
+      <g fill="#eae5da"><rect x="26" y="26" width="24" height="24"/><rect x="130" y="26" width="24" height="24"/><rect x="26" y="130" width="24" height="24"/></g>
+      <g fill="#151422"><rect x="32" y="32" width="12" height="12"/><rect x="136" y="32" width="12" height="12"/><rect x="32" y="136" width="12" height="12"/></g>
+    </g>
+    <text x="150" y="392" fill="#b8b4c0" font-size="13" text-anchor="middle">Mã OTP</text>
+    <g font-size="26" font-weight="600" fill="#c6a06a" text-anchor="middle">
+      <rect x="40" y="408" width="44" height="54" rx="8" fill="#28283d"/><text x="62" y="445">4</text>
+      <rect x="94" y="408" width="44" height="54" rx="8" fill="#28283d"/><text x="116" y="445">8</text>
+      <rect x="148" y="408" width="44" height="54" rx="8" fill="#28283d"/><text x="170" y="445">2</text>
+      <rect x="202" y="408" width="44" height="54" rx="8" fill="#28283d"/><text x="224" y="445">7</text>
+    </g>
+    <rect x="40" y="494" width="220" height="50" rx="25" fill="#c6a06a"/>
+    <text x="150" y="525" fill="#171422" font-size="16" font-weight="600" text-anchor="middle">Tủ A12 · Đã mở</text>
+  </g>
+</svg>

@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151422">
+  <meta name="description" content="Portfolio Nguyễn Ngọc Dũng, Mobile Developer. Ứng dụng di động với Flutter, Kotlin và Java.">
+  <title>Nguyễn Ngọc Dũng — Mobile Developer</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/panels.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/gallery.css">
+  <link rel="stylesheet" href="css/skills.css">
+  <script src="js/projects.js" defer></script>
+  <script src="js/reels.js" defer></script>
+  <script src="js/menu-transition.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+  <script src="js/skills.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#menu">Đến menu chính</a>
+  <main class="hero" id="home">
+    <div class="hero-dust" aria-hidden="true"></div>
+    <span class="menu-title-anchor" aria-hidden="true"></span>
+    <span class="menu-title-anchor menu-title-anchor--about" aria-hidden="true"></span>
+    <div class="ticker ticker--vertical ticker--left" aria-hidden="true">
+      <div class="ticker-track" lang="en"></div>
+    </div>
+    <div class="ticker ticker--vertical ticker--right" aria-hidden="true">
+      <div class="ticker-track" lang="en"></div>
+    </div>
+    <div class="ticker ticker--horizontal" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-set" lang="en">
+          <span>Mobile developer</span><span>Flutter</span><span>Android</span>
+        </div>
+        <div class="ticker-set" lang="en">
+          <span>Mobile developer</span><span>Flutter</span><span>Android</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="reel reel--horizontal" data-reel="horizontal" role="group" aria-label="Thư viện ảnh">
+      <div class="reel-track"></div>
+      <nav class="gallery-thumbs" data-gallery-thumbs aria-label="Ảnh trong thư viện" hidden></nav>
+    </div>
+    <div class="reel reel--left" data-reel="left" role="group" aria-label="Dự án bên trái">
+      <div class="reel-track"></div>
+    </div>
+    <div class="reel reel--right" data-reel="right" role="group" aria-label="Dự án bên phải">
+      <div class="reel-track"></div>
+    </div>
+
+    <figure class="hero-portrait">
+      <img src="images/hero-dung.webp" alt="Nguyễn Ngọc Dũng mặc sơ mi xanh nhạt, quần âu đen" width="696" height="1538" fetchpriority="high">
+    </figure>
+
+    <div class="hero-menu">
+      <h1 class="brand"><a href="#home" data-route aria-label="Dũng, trang chủ">DŨNG</a></h1>
+      <nav class="hero-nav" id="menu" aria-label="Menu chính" tabindex="-1">
+        <a href="#about" data-route lang="en" aria-haspopup="dialog" aria-controls="portfolio-panel">About</a>
+        <a href="#skills" data-route lang="en" aria-controls="skills-ribbons">Skills</a>
+        <a href="#projects" data-route lang="en" aria-haspopup="dialog" aria-controls="portfolio-panel">Projects</a>
+        <a href="#gallery" data-route lang="en" aria-controls="photo-gallery">Gallery</a>
+        <a href="#contact" data-route lang="en" aria-haspopup="dialog" aria-controls="portfolio-panel">Contact</a>
+      </nav>
+    </div>
+
+    <section class="gallery-view" id="photo-gallery" data-gallery-view aria-label="Thư viện ảnh" hidden>
+      <figure class="gallery-figure">
+        <img class="gallery-image" data-gallery-image alt="" width="512" height="512" decoding="async">
+        <figcaption class="gallery-caption" data-gallery-caption aria-live="polite"></figcaption>
+      </figure>
+      <button class="hero-control gallery-close" type="button" data-gallery-close aria-label="Đóng thư viện ảnh">
+        <span aria-hidden="true">×</span>
+      </button>
+    </section>
+
+    <section class="skills-view" id="skills-ribbons" data-skills-view aria-labelledby="skills-heading" hidden>
+      <h2 id="skills-heading" class="skills-heading" lang="en">Skills</h2>
+      <ul data-skills-source lang="en" hidden>
+        <li data-icon="flutter" data-level="90">Flutter</li>
+        <li data-icon="kotlin" data-level="85">Kotlin</li>
+        <li data-icon="dart" data-level="90">Dart</li>
+        <li data-icon="java" data-level="85">Java</li>
+      </ul>
+      <template data-skills-row>
+        <li class="skill-row">
+          <div class="skill-title">
+            <img class="skill-icon" alt="" width="24" height="24">
+            <span class="skill-name"></span>
+          </div>
+          <div class="skill-meter">
+            <div class="skill-track" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+              <span class="skill-fill"></span>
+            </div>
+            <span class="skill-score" aria-hidden="true"></span>
+          </div>
+        </li>
+      </template>
+      <div class="skills-scroll" tabindex="0" role="group" aria-label="Danh sách kỹ năng">
+        <div class="skills-content" lang="en">
+          <ul class="skills-column" role="list"></ul>
+          <ul class="skills-column" role="list"></ul>
+        </div>
+      </div>
+      <button class="hero-control skills-close" type="button" data-skills-close aria-label="Đóng Skills">
+        <span aria-hidden="true">×</span>
+      </button>
+    </section>
+
+    <div class="hero-controls" role="group" aria-label="Liên hệ và điều khiển hiển thị">
+      <p class="controls-status" role="status" data-controls-status></p>
+      <div class="hero-socials" role="group" aria-label="Liên hệ">
+        <a href="mailto:dungnn.work@gmail.com" aria-label="Gửi email cho Dũng" title="dungnn.work@gmail.com"><img src="images/icons/email.svg" alt="" width="24" height="24"></a>
+      </div>
+      <button class="hero-control" type="button" data-motion-toggle aria-pressed="false"
+        aria-label="Tạm dừng chuyển động" title="Tạm dừng chuyển động">
+        <span class="motion-icon" aria-hidden="true"></span>
+      </button>
+      <button class="hero-control fullscreen-button" type="button" data-fullscreen-toggle aria-pressed="false"
+        aria-label="Toàn màn hình" title="Toàn màn hình">
+        <span class="fullscreen-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </main>
+
+  <dialog class="portfolio-panel" id="portfolio-panel" aria-labelledby="about-heading">
+    <div class="panel-toolbar">
+      <button class="panel-close" type="button" data-close-panel aria-label="Đóng"><span aria-hidden="true">×</span></button>
+    </div>
+    <h2 class="panel-menu-title" id="panel-menu-title" data-panel-menu-title lang="en" tabindex="-1" hidden></h2>
+
+    <section class="panel-section panel-about" data-panel-view="about" hidden>
+      <div class="about-cover">
+        <h2 class="about-title" id="about-heading" lang="en" tabindex="-1">About</h2>
+        <span class="about-wordmark" aria-hidden="true">DŨNG</span>
+        <img class="about-portrait" src="images/hero-dung.webp" alt="Nguyễn Ngọc Dũng mặc sơ mi xanh nhạt, quần âu đen" width="696" height="1538" decoding="async">
+      </div>
+      <div class="about-intro">
+        <p>Mình là Nguyễn Ngọc Dũng, Mobile Developer làm ứng dụng di động với Flutter, Kotlin và Java.</p>
+        <a class="panel-action" href="#projects" data-route>Xem dự án <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="about-body">
+        <section class="about-story" aria-labelledby="about-story-heading">
+          <h3 id="about-story-heading">Ứng dụng nối người dùng với thiết bị</h3>
+          <div class="about-prose">
+            <p>Mình làm ứng dụng di động cho các hệ thống có phần cứng đi kèm: tủ đồ thông minh, cửa ra vào, máy chấm công. Ở những sản phẩm này, mỗi thao tác trên điện thoại đều dẫn tới một việc thật, như một ô tủ bật mở hay một cánh cửa cho người đi qua.</p>
+            <p>Vì vậy mình chú ý tới những lúc mọi thứ không suôn sẻ: mạng chập chờn, thiết bị phản hồi chậm, quyền truy cập vừa thay đổi. Mình muốn người dùng luôn biết chuyện gì đang xảy ra và làm được việc cần làm với ít bước nhất.</p>
+          </div>
+        </section>
+
+        <section aria-labelledby="about-work-heading">
+          <h3 id="about-work-heading">Qua từng dự án</h3>
+          <div class="about-cases">
+            <article class="about-case">
+              <a href="#project-smart-locker" data-route>
+                <img src="images/projects/smart-locker-detail.svg" alt="" width="768" height="768" loading="lazy" decoding="async">
+                <h4>Smart Locker</h4>
+              </a>
+              <p>Gửi và nhận đồ chỉ bằng điện thoại. Người dùng chọn ô tủ, quét mã QR hoặc nhập OTP và thấy ngay ô nào vừa mở.</p>
+            </article>
+            <article class="about-case">
+              <a href="#project-access-control" data-route>
+                <img src="images/projects/access-control-detail.svg" alt="" width="768" height="768" loading="lazy" decoding="async">
+                <h4>Access Control</h4>
+              </a>
+              <p>Điện thoại trở thành chìa khóa. Ứng dụng hỗ trợ mobile key, xác thực khuôn mặt và lịch sử ra vào theo từng cửa.</p>
+            </article>
+            <article class="about-case">
+              <a href="#project-hrm" data-route>
+                <img src="images/projects/hrm-detail.svg" alt="" width="768" height="768" loading="lazy" decoding="async">
+                <h4>HRM</h4>
+              </a>
+              <p>Chấm công, xem bảng công và gửi đơn nghỉ phép ngay trên điện thoại, không cần mở máy tính.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="about-story" aria-labelledby="about-method-heading">
+          <h3 id="about-method-heading">Cách mình làm một ứng dụng</h3>
+          <dl class="about-steps">
+            <div>
+              <dt>Hiểu luồng nghiệp vụ</dt>
+              <dd>Mình bắt đầu từ việc người dùng cần làm và cách thiết bị phản hồi, rồi mới chia màn hình và luồng dữ liệu.</dd>
+            </div>
+            <div>
+              <dt>Xây dựng và tích hợp</dt>
+              <dd>Mình viết ứng dụng bằng Flutter hoặc Kotlin/Java, kết nối API và thiết bị, xử lý trạng thái chờ, lỗi và mất kết nối ngay từ đầu.</dd>
+            </div>
+            <div>
+              <dt>Thử trên thiết bị thật</dt>
+              <dd>Mình chạy ứng dụng trên nhiều dòng máy Android và iOS, đi hết từng luồng và kiểm tra cùng phần cứng thật trước khi phát hành.</dd>
+            </div>
+          </dl>
+        </section>
+
+        <footer class="about-contact">
+          <p>Bạn đang cần một ứng dụng di động hoặc muốn trao đổi về một dự án?</p>
+          <a class="panel-action panel-action--quiet" href="#contact" data-route>Trao đổi với mình <span aria-hidden="true">→</span></a>
+        </footer>
+      </div>
+    </section>
+
+    <section class="panel-section" data-panel-view="projects" hidden>
+      <header class="panel-intro panel-intro--projects">
+        <h2 id="projects-heading" tabindex="-1">Dự án</h2>
+        <p>Những ứng dụng di động mình đã phát triển, từ tủ đồ thông minh đến quản lý nhân sự.</p>
+      </header>
+      <div class="panel-project-grid" data-project-list></div>
+    </section>
+
+    <section class="panel-section" data-panel-view="project" hidden>
+      <div class="panel-project">
+        <div class="panel-project-copy">
+          <p class="panel-project-category" data-project-category></p>
+          <h2 id="project-heading" data-project-title tabindex="-1">Dự án</h2>
+          <p class="panel-lead" data-project-description></p>
+          <div class="panel-project-nav" aria-label="Duyệt dự án" role="group">
+            <button class="panel-action panel-action--quiet" type="button" data-project-step="-1">Dự án trước</button>
+            <button class="panel-action panel-action--quiet" type="button" data-project-step="1">Dự án sau</button>
+          </div>
+          <a class="panel-text-link" href="#projects" data-route>Tất cả dự án</a>
+        </div>
+        <figure class="panel-project-image">
+          <img alt="" data-project-image>
+        </figure>
+      </div>
+    </section>
+
+    <section class="panel-section panel-contact" data-panel-view="contact" hidden>
+      <header class="panel-intro">
+        <h2 id="contact-heading" tabindex="-1">Liên hệ</h2>
+        <p id="contact-note">Gửi email cho mình tại <a class="panel-text-link" href="mailto:dungnn.work@gmail.com">dungnn.work@gmail.com</a>, hoặc viết vài dòng bên dưới rồi sao chép lời nhắn để gửi.</p>
+      </header>
+      <form class="panel-contact-form" data-contact-form aria-describedby="contact-note">
+        <div class="panel-contact-field">
+          <label for="contact-name">Tên của bạn</label>
+          <input id="contact-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="panel-contact-field">
+          <label for="contact-email">Email</label>
+          <input id="contact-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="panel-contact-field panel-contact-field--wide">
+          <label for="contact-message">Lời nhắn</label>
+          <textarea id="contact-message" name="message" rows="5" required></textarea>
+        </div>
+        <div class="panel-contact-actions">
+          <button type="submit" class="panel-action">Sao chép lời nhắn</button>
+          <p class="panel-contact-status" data-contact-status role="status"></p>
+        </div>
+        <textarea class="panel-contact-draft" id="contact-draft" data-contact-draft hidden readonly rows="5" aria-label="Bản nháp liên hệ"></textarea>
+      </form>
+    </section>
+  </dialog>
+</body>
+</html>
