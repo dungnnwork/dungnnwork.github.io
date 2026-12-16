@@ -13,6 +13,62 @@ const doaPhotos = [
     image: "images/photos/toan-than.webp",
     alt: "Nguyễn Ngọc Dũng mặc sơ mi xanh nhạt, quần âu đen, đứng ở ban công",
     focus: "50% 20%"
+  },
+  {
+    id: "anh-den-trang",
+    name: "Ảnh đen trắng",
+    image: "images/photos/anh-den-trang.webp",
+    alt: "Ảnh selfie đen trắng của Nguyễn Ngọc Dũng",
+    focus: "50% 40%"
+  },
+  {
+    id: "ban-be-ao-vang-cam",
+    name: "Họp mặt bạn bè",
+    image: "images/photos/ban-be-ao-vang-cam.webp",
+    alt: "Bốn người bạn khoác vai nhau ngồi trên chiếu trong nhà",
+    focus: "50% 45%"
+  },
+  {
+    id: "cung-ly",
+    name: "Cụng ly",
+    image: "images/photos/cung-ly.webp",
+    alt: "Nhóm bạn vui vẻ cụng ly quanh mâm cơm trên chiếu",
+    focus: "50% 40%"
+  },
+  {
+    id: "doi-bong",
+    name: "Đội bóng",
+    image: "images/photos/doi-bong.webp",
+    alt: "Đội bóng mặc áo xanh nhạt chụp ảnh chung trên sân cỏ ban đêm",
+    focus: "50% 35%"
+  },
+  {
+    id: "ban-be-cong-dinh",
+    name: "Cổng đình",
+    image: "images/photos/ban-be-cong-dinh.webp",
+    alt: "Nhóm bạn chụp ảnh trước cổng đình có hai cột trụ khắc chữ",
+    focus: "50% 45%"
+  },
+  {
+    id: "ben-bo-ke",
+    name: "Bên bờ kè",
+    image: "images/photos/ben-bo-ke.webp",
+    alt: "Nhóm bạn cười tươi chụp ảnh trên bờ kè lúc chiều muộn",
+    focus: "50% 40%"
+  },
+  {
+    id: "chup-nhom",
+    name: "Chụp nhóm",
+    image: "images/photos/chup-nhom.webp",
+    alt: "Bốn người bạn chụp ảnh tự sướng với hiệu ứng ngôi sao",
+    focus: "50% 40%"
+  },
+  {
+    id: "ben-chua",
+    name: "Bên ngôi chùa",
+    image: "images/photos/ben-chua.webp",
+    alt: "Ba người đứng trò chuyện, một người bế em bé, trước ngôi chùa mái ngói",
+    focus: "50% 30%"
   }
 ];
 
