@@ -1,13 +1,8 @@
 (() => {
   const root = document.documentElement;
   const projectsById = new Map(doaProjects.map(project => [project.id, project]));
-  const galleryCovers = ["smart-locker", "access-control", "hrm"].map(id => projectsById.get(id));
-  const galleryDetails = galleryCovers.filter(project => project.detail).map(project => ({
-    ...project.detail,
-    id: `${project.id}-detail`,
-    name: `${project.name} · ${project.detail.name}`,
-  }));
-  const galleryPhotos = [...doaPhotos, ...galleryCovers, ...galleryDetails];
+  // The Gallery shows only real photos; project illustrations stay in the side reels and Projects.
+  const galleryPhotos = [...doaPhotos];
   const photosById = new Map(galleryPhotos.map(photo => [photo.id, photo]));
   const reelItems = {
     left: ["smart-locker", "access-control", "hrm"].map(id => projectsById.get(id)),
