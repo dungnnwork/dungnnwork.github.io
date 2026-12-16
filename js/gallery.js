@@ -52,6 +52,7 @@ function createPhotoGallery(hero, photos) {
     link.setAttribute("aria-label", item.name);
     const image = document.createElement("img");
     image.src = item.image;
+    if (item.focus) image.style.objectPosition = item.focus;
     image.alt = "";
     image.width = 512;
     image.height = 512;

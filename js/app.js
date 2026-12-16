@@ -7,7 +7,7 @@
     id: `${project.id}-detail`,
     name: `${project.name} · ${project.detail.name}`,
   }));
-  const galleryPhotos = [...galleryCovers, ...galleryDetails];
+  const galleryPhotos = [...doaPhotos, ...galleryCovers, ...galleryDetails];
   const photosById = new Map(galleryPhotos.map(photo => [photo.id, photo]));
   const reelItems = {
     left: ["smart-locker", "access-control", "hrm"].map(id => projectsById.get(id)),
@@ -37,6 +37,7 @@
     image.height = 512;
     image.decoding = "async";
     image.src = project.image;
+    if (project.focus) image.style.objectPosition = project.focus;
     return image;
   }
 

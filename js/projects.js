@@ -1,3 +1,21 @@
+// Real photos shown first in the Gallery. `focus` sets which part stays visible in square thumbnails.
+const doaPhotos = [
+  {
+    id: "ngoi-tren-cot",
+    name: "Ngồi trên cột đá",
+    image: "images/photos/ngoi-tren-cot.webp",
+    alt: "Nguyễn Ngọc Dũng ngồi trên cột đá chạm khắc, mặc áo khoác da đen",
+    focus: "50% 25%"
+  },
+  {
+    id: "toan-than",
+    name: "Toàn thân",
+    image: "images/photos/toan-than.webp",
+    alt: "Nguyễn Ngọc Dũng mặc sơ mi xanh nhạt, quần âu đen, đứng ở ban công",
+    focus: "50% 20%"
+  }
+];
+
 const doaProjects = [
   {
     id: "smart-locker",
