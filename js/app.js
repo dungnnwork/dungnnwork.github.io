@@ -419,15 +419,37 @@
 
   contactForm.addEventListener("input", () => { contactStatus.textContent = ""; });
 
-  contactForm.addEventListener("submit", event => {
+  const submitButton = contactForm.querySelector('button[type="submit"]');
+
+  contactForm.addEventListener("submit", async event => {
     event.preventDefault();
     const fields = new FormData(contactForm);
     const name = fields.get("name").trim();
     const email = fields.get("email").trim();
     const message = fields.get("message").trim();
-    const subject = `Liên hệ từ portfolio: ${name}`;
-    const body = `${message}\n\n${name}\n${email}`;
-    location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    contactStatus.textContent = "Đang mở ứng dụng email để gửi tin nhắn.";
+    submitButton.disabled = true;
+    contactStatus.textContent = "Đang gửi tin nhắn...";
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${contactEmail}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name, email, message,
+          _subject: `Liên hệ từ portfolio: ${name}`,
+          _replyto: email,
+          _template: "table",
+          _captcha: "false",
+          _honey: fields.get("_honey") || "",
+        }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || String(result.success) !== "true") throw new Error(result.message || "send failed");
+      contactForm.reset();
+      contactStatus.textContent = "Đã gửi tin nhắn. Cảm ơn bạn, mình sẽ phản hồi sớm.";
+    } catch {
+      contactStatus.textContent = `Chưa gửi được. Bạn thử lại sau hoặc email trực tiếp tới ${contactEmail}.`;
+    } finally {
+      submitButton.disabled = false;
+    }
   });
 })();
