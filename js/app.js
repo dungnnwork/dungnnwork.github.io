@@ -432,25 +432,23 @@
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 25000);
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${contactEmail}`, {
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         signal: controller.signal,
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           name, email, message,
-          _subject: `Liên hệ từ portfolio: ${name}`,
-          _replyto: email,
-          _template: "table",
-          _captcha: "false",
-          _honey: fields.get("_honey") || "",
+          access_key: "0a1a9cb7-0ca6-4250-b2ee-0f3f3bbe4e3b",
+          subject: `Liên hệ từ portfolio: ${name}`,
+          from_name: "Portfolio dungnnwork.github.io",
+          replyto: email,
+          botcheck: fields.get("_honey") ? true : "",
         }),
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || String(result.success) !== "true") {
         const reason = result.message || `Lỗi máy chủ (${response.status}).`;
-        contactStatus.textContent = /activat/i.test(reason)
-          ? "Form chưa được kích hoạt. Chủ trang cần bấm link kích hoạt trong email FormSubmit."
-          : `Chưa gửi được: ${reason}`;
+        contactStatus.textContent = `Chưa gửi được: ${reason}`;
         return;
       }
       contactForm.reset();
