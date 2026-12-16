@@ -415,41 +415,19 @@
 
   const contactForm = panel.querySelector("[data-contact-form]");
   const contactStatus = contactForm.querySelector("[data-contact-status]");
-  const draftField = contactForm.querySelector("[data-contact-draft]");
-  let draftRevision = 0;
+  const contactEmail = "dungnn.work@gmail.com";
 
-  contactForm.addEventListener("input", () => {
-    draftRevision += 1;
-    contactStatus.textContent = "";
-    draftField.hidden = true;
-  });
+  contactForm.addEventListener("input", () => { contactStatus.textContent = ""; });
 
-  contactForm.addEventListener("submit", async event => {
+  contactForm.addEventListener("submit", event => {
     event.preventDefault();
-    const revision = ++draftRevision;
     const fields = new FormData(contactForm);
     const name = fields.get("name").trim();
     const email = fields.get("email").trim();
     const message = fields.get("message").trim();
-    const draft = `${message}\n\n${name}\n${email}`;
-    let copied = false;
-
-    if (navigator.clipboard?.writeText) {
-      try {
-        await navigator.clipboard.writeText(draft);
-        copied = true;
-      } catch {
-        // The selectable draft also works when clipboard access is blocked.
-      }
-    }
-
-    if (revision !== draftRevision) return;
-    draftField.hidden = copied;
-    contactStatus.textContent = copied ? "Đã sao chép lời nhắn." : "Chọn và sao chép lời nhắn bên dưới.";
-    if (!copied) {
-      draftField.value = draft;
-      draftField.focus();
-      draftField.select();
-    }
+    const subject = `Liên hệ từ portfolio: ${name}`;
+    const body = `${message}\n\n${name}\n${email}`;
+    location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    contactStatus.textContent = "Đang mở ứng dụng email để gửi tin nhắn.";
   });
 })();

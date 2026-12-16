@@ -233,7 +233,7 @@
     <section class="panel-section panel-contact" data-panel-view="contact" hidden>
       <header class="panel-intro">
         <h2 id="contact-heading" tabindex="-1">Liên hệ</h2>
-        <p id="contact-note">Gửi email cho mình tại <a class="panel-text-link" href="mailto:dungnn.work@gmail.com">dungnn.work@gmail.com</a>, hoặc viết vài dòng bên dưới rồi sao chép lời nhắn để gửi.</p>
+        <p id="contact-note">Gửi email cho mình tại <a class="panel-text-link" href="mailto:dungnn.work@gmail.com">dungnn.work@gmail.com</a>, hoặc viết vài dòng bên dưới rồi bấm Gửi tin nhắn.</p>
       </header>
       <form class="panel-contact-form" data-contact-form aria-describedby="contact-note">
         <div class="panel-contact-field">
@@ -249,10 +249,9 @@
           <textarea id="contact-message" name="message" rows="5" required></textarea>
         </div>
         <div class="panel-contact-actions">
-          <button type="submit" class="panel-action">Sao chép lời nhắn</button>
+          <button type="submit" class="panel-action">Gửi tin nhắn <span aria-hidden="true">→</span></button>
           <p class="panel-contact-status" data-contact-status role="status"></p>
         </div>
-        <textarea class="panel-contact-draft" id="contact-draft" data-contact-draft hidden readonly rows="5" aria-label="Bản nháp liên hệ"></textarea>
       </form>
     </section>
   </dialog>
