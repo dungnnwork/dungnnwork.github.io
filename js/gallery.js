@@ -85,8 +85,8 @@ function createPhotoGallery(hero, photos) {
     const cards = [...track.querySelectorAll(".reel-card")];
     const left = horizontal.getBoundingClientRect().left;
     firstCard = Math.max(0, cards.findIndex(card => card.getBoundingClientRect().right > left));
-    const strip = cards.slice(firstCard, firstCard + photos.length);
-    thumbs.append(...strip.map(card => thumbnails.get(card.hash.slice(7))));
+    // The home strip and the Gallery hold different photos, so cards land on thumbnails by position.
+    thumbs.append(...thumbnails.values());
     centerSelectedThumb();
   }
 
@@ -97,15 +97,18 @@ function createPhotoGallery(hero, photos) {
     const size = getComputedStyle(dockTiles[0].image);
     const thumbWidth = parseFloat(size.width);
     const thumbHeight = parseFloat(size.height);
-    for (const { index, image, thumb } of dockTiles) {
+    for (const { index, image, photoImage, thumb } of dockTiles) {
       const card = cards[index]?.getBoundingClientRect();
-      image.hidden = !card;
+      for (const tile of [image, photoImage]) if (tile) tile.hidden = !card;
       if (!card) continue;
       const end = thumb ? thumb.getBoundingClientRect().left - reel.left
         : index < firstCard ? -card.width : reel.width + card.width;
-      image.style.setProperty("--tile-start", `${card.left - reel.left}px`);
-      image.style.setProperty("--tile-start-scale", `${card.width / thumbWidth}, ${card.height / thumbHeight}`);
-      image.style.setProperty("--tile-end", `${end}px`);
+      for (const tile of [image, photoImage]) {
+        if (!tile) continue;
+        tile.style.setProperty("--tile-start", `${card.left - reel.left}px`);
+        tile.style.setProperty("--tile-start-scale", `${card.width / thumbWidth}, ${card.height / thumbHeight}`);
+        tile.style.setProperty("--tile-end", `${end}px`);
+      }
     }
   }
 
@@ -209,19 +212,30 @@ function createPhotoGallery(hero, photos) {
     const cards = [...track.querySelectorAll(".reel-card")];
     const reel = horizontal.getBoundingClientRect();
     // Match the visible order of the loop so the same photos can land in the thumbnail row.
+    const thumbLinks = [...thumbnails.values()];
     cards.forEach((card, index) => {
-      const link = index >= firstCard && index < firstCard + photos.length
-        ? thumbnails.get(card.hash.slice(7)) : undefined;
+      const link = index >= firstCard ? thumbLinks[index - firstCard] : undefined;
       const bounds = card.getBoundingClientRect();
       if (!link && (bounds.right <= reel.left - bounds.width || bounds.left >= reel.right + bounds.width)) return;
       const image = card.querySelector("img").cloneNode();
       image.alt = "";
       dockFrame.append(image);
-      dockTiles.push({ index, image, thumb: link?.querySelector("img") });
-      animate(image, dockStart, dockEnd,
-        { transform: "translateX(var(--tile-start)) scale(var(--tile-start-scale))", opacity: 1, outlineColor: "transparent" },
-        { transform: "translateX(var(--tile-end)) scale(1)", opacity: link === activeThumb ? 1 : link ? .68 : 0,
-          outlineColor: link === activeThumb ? "var(--signal)" : "transparent" }, dockEase);
+      // The card shows a project illustration; cross-fade it into the real photo as it lands.
+      let photoImage;
+      if (link) {
+        photoImage = link.querySelector("img").cloneNode();
+        photoImage.alt = "";
+        dockFrame.append(photoImage);
+      }
+      dockTiles.push({ index, image, photoImage, thumb: link?.querySelector("img") });
+      const from = { transform: "translateX(var(--tile-start)) scale(var(--tile-start-scale))", outlineColor: "transparent" };
+      const to = { transform: "translateX(var(--tile-end)) scale(1)",
+        outlineColor: link === activeThumb ? "var(--signal)" : "transparent" };
+      animate(image, dockStart, dockEnd, { ...from, opacity: 1 }, { ...to, opacity: 0 }, dockEase);
+      if (photoImage) {
+        animate(photoImage, dockStart, dockEnd, { ...from, opacity: 0 },
+          { ...to, opacity: link === activeThumb ? 1 : .68 }, dockEase);
+      }
     });
     syncDockTiles();
     animate(track, 0, dockStart, { opacity: 1 }, { opacity: 0 }, cut);

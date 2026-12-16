@@ -1,13 +1,20 @@
 (() => {
   const root = document.documentElement;
   const projectsById = new Map(doaProjects.map(project => [project.id, project]));
-  // The Gallery shows only real photos; project illustrations stay in the side reels and Projects.
+  // The Gallery shows only real photos. The home strip keeps the project illustrations
+  // and opens the Gallery when a card is clicked.
   const galleryPhotos = [...doaPhotos];
   const photosById = new Map(galleryPhotos.map(photo => [photo.id, photo]));
+  const stripCovers = ["smart-locker", "access-control", "hrm"].map(id => projectsById.get(id));
+  const stripDetails = stripCovers.filter(project => project.detail).map(project => ({
+    ...project.detail,
+    id: `${project.id}-detail`,
+    name: `${project.name} · ${project.detail.name}`,
+  }));
   const reelItems = {
     left: ["smart-locker", "access-control", "hrm"].map(id => projectsById.get(id)),
     right: ["hrm", "smart-locker", "access-control"].map(id => projectsById.get(id)),
-    horizontal: galleryPhotos,
+    horizontal: [...stripCovers, ...stripDetails],
   };
   const panel = document.querySelector("#portfolio-panel");
   const panelMenuTitle = panel.querySelector("[data-panel-menu-title]");
@@ -49,15 +56,17 @@
     const track = document.querySelector(`[data-reel="${side}"] > .reel-track`);
     const set = document.createElement("div");
     set.className = "reel-set";
-    for (const photo of photos) {
-      const link = makePhotoLink(photo, "reel-card", isHorizontal ? "photo" : "project");
+    for (const [index, photo] of photos.entries()) {
+      // Home-strip cards open the Gallery at a real photo; side-reel cards open the project.
+      const target = isHorizontal ? galleryPhotos[index % galleryPhotos.length] : photo;
+      const link = makePhotoLink(target, "reel-card", isHorizontal ? "photo" : "project");
       if (isHorizontal) {
         link.setAttribute("aria-controls", "photo-gallery");
       } else {
         link.setAttribute("aria-haspopup", "dialog");
         link.setAttribute("aria-controls", "portfolio-panel");
       }
-      link.setAttribute("aria-label", photo.name);
+      link.setAttribute("aria-label", isHorizontal ? "Mở thư viện ảnh" : photo.name);
       const image = makeImage(photo);
       const highlight = image.cloneNode();
       highlight.className = "reel-card-highlight";
