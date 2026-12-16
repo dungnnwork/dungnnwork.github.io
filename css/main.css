@@ -511,7 +511,7 @@ body:has(.portfolio-panel[open]:not([data-menu-panel])) :is(.ticker-track, .hero
   z-index: -1;
   inset: calc(100% - 1px) 0 auto;
   height: 18%;
-  background: url("../images/hero-dung.webp") center bottom / 100% auto no-repeat;
+  background: url("../images/hero-dung.webp?v=6") center bottom / 100% auto no-repeat;
   transform: scaleY(-2) translateY(-100%);
   transform-origin: center top;
   content: "";
